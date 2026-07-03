@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 
-const env = process.env.ENV || 'development';
+const env = process.env.ENV || 'hml';
 const envPath = path.resolve(process.cwd(), `.env.${env}`);
 
 if (!fs.existsSync(envPath)) {
@@ -19,7 +19,7 @@ if (result.error) {
 }
 
 export const config = {
-  baseUrl: process.env.BASE_URL!,
-  testUserEmail: process.env.TEST_USER_EMAIL!,
-  testUserPassword: process.env.TEST_USER_PASSWORD!,
+  baseAuthUrl: process.env.BASE_AUTH_URL!,
+  client_id: process.env.CLIENT_ID!,
+  client_secret: process.env.CLIENT_SECRET!,
 };
