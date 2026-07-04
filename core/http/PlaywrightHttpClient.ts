@@ -13,6 +13,44 @@
 
     constructor(private request: APIRequestContext) {}
 
+        private async handleResponse<T>(
+        response: APIResponse
+      ): Promise<HttpResponse<T>> {
+
+        let body: T;
+
+        try {
+          body = await response.json();
+        } catch {
+          body = await response.text() as unknown as T;
+        }
+
+        return {
+          body,
+          raw: response,
+        };
+    }
+
+    private buildRequestBody(body?: RequestBody) {
+      if (!body) {
+        return {};
+      }
+
+      if ("json" in body) {
+        return {
+          data: body.json,
+        };
+      }
+
+      if ("form" in body) {
+        return {
+          form: body.form,
+        };
+      }
+
+      return {};
+    }
+
     public setToken(token: string): void {
       this.token = token;
     }
@@ -97,43 +135,7 @@
       return this.handleResponse<T>(response);
     }
 
-    private async handleResponse<T>(
-        response: APIResponse
-      ): Promise<HttpResponse<T>> {
 
-        let body: T;
-
-        try {
-          body = await response.json();
-        } catch {
-          body = await response.text() as unknown as T;
-        }
-
-        return {
-          body,
-          raw: response,
-        };
-    }
-
-    private buildRequestBody(body?: RequestBody) {
-      if (!body) {
-        return {};
-      }
-
-      if ("json" in body) {
-        return {
-          data: body.json,
-        };
-      }
-
-      if ("form" in body) {
-        return {
-          form: body.form,
-        };
-      }
-
-      return {};
-    }
   }
 
 
