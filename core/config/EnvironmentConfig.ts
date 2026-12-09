@@ -22,4 +22,5 @@ export const config = {
   baseAuthUrl: process.env.BASE_AUTH_URL!,
   client_id: process.env.CLIENT_ID!,
   client_secret: process.env.CLIENT_SECRET!,
+  postsApiUrl: process.env.POSTS_API_URL!,
 };

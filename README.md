@@ -7,16 +7,32 @@ The goal is to provide a reusable foundation for API tests while keeping test co
 ## Project Structure
 
 ```text
-src/
-├── config/
-├── ContractValidator.ts
-├── HttpClient.ts
-├── PlaywrightHttpClient.ts
-└── RequestOptions.ts
+core/                         # infraestrutura reutilizável
+├── config/EnvironmentConfig.ts
+├── http/                     # HttpClient (interface) + PlaywrightHttpClient
+└── schema/ContractValidator.ts
+
+services/                     # um diretório por recurso da API
+└── posts/
+    ├── PostsService.ts
+    ├── models/Post.ts        # interfaces de request/response
+    └── schemas/post.schema.ts
 
 tests/
-└── example.spec.ts
+├── api/posts.spec.ts         # testes de API
+├── data/postFactory.ts       # massa de dados
+└── fixtures/services.fixture.ts
 ```
+
+## Getting Started
+
+```bash
+npm install
+cp .env.example .env.hml
+npm run test:api
+```
+
+Para criar um novo service, siga o guia [docs/guides/creating-a-service.md](docs/guides/creating-a-service.md).
 
 ## Core Components
 
